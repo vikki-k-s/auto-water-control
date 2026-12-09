@@ -138,14 +138,33 @@
   .formula-box {
     border: 1px solid #cbd5e1;
     background-color: #f8fafc;
-    padding: 4px 6px;
+    padding: 4px 8px;
     margin: 3px 0;
     text-align: center;
-    font-family: 'Liberation Serif', serif;
-    font-size: 8.5pt;
-    font-weight: bold;
+    font-family: 'Liberation Serif', Georgia, serif;
+    font-size: 8.6pt;
+    font-weight: 600;
     color: #1e3a8a;
     border-radius: 4px;
+    line-height: 1.5;
+  }
+
+  .frac {
+    display: inline-block;
+    vertical-align: middle;
+    text-align: center;
+    font-size: 7.8pt;
+    margin: 0 3px;
+    line-height: 1.15;
+  }
+  .frac .num {
+    display: block;
+    border-bottom: 1px solid #1e3a8a;
+    padding: 0 3px 1px 3px;
+  }
+  .frac .den {
+    display: block;
+    padding: 1px 3px 0 3px;
   }
 
   .diagram-container {
@@ -208,7 +227,7 @@
         Course Code: UE25EC3502 — Linear Integrated Circuits with Practice
       </div>
       <div style="font-size: 8.5pt; color: #475569; margin-top: 2px;">
-        Duration: 14 Weeks | Total Marks: 40 | Submission Date: 24/11/2026
+        Semester: 3rd | Duration: 14 Weeks | Total Marks: 40 | Issue Date: 17/8/2026 | Submission Date: 24/11/2026
       </div>
     </div>
 
@@ -374,17 +393,17 @@
   </ul>
 
   <h2 class="section-title">4. Problem Statement &amp; Course Objectives</h2>
-  <h3 class="sub-title">4.1 Problem Definition</h3>
+  <h3 class="sub-title">4.1 Problem Definition &amp; Functional Requirements</h3>
   <p>
-    Design and implement an automatic water-level controller using an op-amp comparator and 555 timer. The system must continuously monitor the liquid elevation in an overhead storage tank, automatically turning the water pump ON when the liquid drops below a preset minimum level, and switching it OFF when the liquid reaches the preset maximum level. The design must incorporate visual LED indicators, an audible alarm buzzer, Schmitt trigger hysteresis, an anti-slosh time delay to filter temporary liquid fluctuations, and an IC 7805 regulated power supply.
+    Design and implement an automatic water-level controller using an op-amp comparator and 555 timer. The system continuously detects the water level in a storage tank, automatically switching the water pump ON when the level falls below a preset minimum and switching it OFF when it reaches the desired maximum. Functional requirements include: <strong>(1) Signal Acquisition</strong> via conductive probes; <strong>(2) Signal Processing</strong> via op-amp comparators with Schmitt trigger hysteresis; <strong>(3) Timing &amp; Control</strong> via IC 555 monostable delay and transistor/relay driver; <strong>(4) Power Supply &amp; Indication</strong> using IC 7805, LEDs (LOW WATER, HIGH WATER, PUMP ON, PUMP OFF), and an overflow buzzer; and <strong>(5) Automated Output Control</strong>.
   </p>
 
-  <h3 class="sub-title">4.2 Technical Course Learning Objectives</h3>
+  <h3 class="sub-title">4.2 Project Objectives (Syllabus Units 1, 2, 3 &amp; 5)</h3>
   <ul>
-    <li><strong>CO2:</strong> Apply operational amplifier fundamentals, input offset characteristics, and open-loop comparator concepts to sensor signal conditioning.</li>
-    <li><strong>CO4:</strong> Design and analyze positive-feedback Schmitt trigger circuits to establish noise-immune switching hysteresis bands.</li>
-    <li><strong>CO5:</strong> Formulate timing equations and configure the NE555 timer in monostable and bistable modes to execute hydraulic wave-slosh filtering and memory latching.</li>
-    <li><strong>CO6:</strong> Apply linear voltage regulator principles (IC 7805), flyback inductive suppression, and transistor switching saturation to build a dependable hardware prototype.</li>
+    <li><strong>Unit 1 (CO2):</strong> Apply op-amp fundamentals and input characteristics in designing water-probe sensor circuits.</li>
+    <li><strong>Unit 2 (CO2):</strong> Implement op-amp comparator circuits with precision preset voltage references for minimum/maximum detection.</li>
+    <li><strong>Unit 3 (CO4):</strong> Apply Schmitt trigger / hysteresis concepts to improve switching stability and prevent rapid relay chatter.</li>
+    <li><strong>Unit 5 (CO5 &amp; CO6):</strong> Utilize NE555 timer monostable delay for anti-slosh filtering and IC 7805 voltage regulation for stable DC power.</li>
   </ul>
 
   <h3 class="sub-title">4.3 14-Week PBL Timeline &amp; Milestone Roadmap</h3>
@@ -442,14 +461,14 @@
 
   <h2 class="section-title">5. Methodology / Design — Architecture &amp; Sensor Conditioning</h2>
   <div class="diagram-container">
-    <img src="system_block_diagram.svg" style="width: 100%; max-height: 90mm;" alt="Architecture Diagram">
+    <img src="water_level_block_diagram.svg" style="width: 100%; max-height: 88mm;" alt="Water-Level Controller System Architecture">
   </div>
 
   <h3 class="sub-title">5.1 Subsystem Functional Partitioning</h3>
   <ol>
     <li><strong>Signal Acquisition Subsystem (Unit 1):</strong> Three SS304 stainless-steel electrodes (COM, LOW, HIGH) immersed in the overhead tank interface with 100 k&Omega; pull-down resistors, converting water conductivity into clean analog voltage levels.</li>
     <li><strong>Precision Voltage Reference Subsystem (Unit 2):</strong> A 3-resistor potential divider network biased from the regulated +5V rail establishes reference thresholds: V<sub>ref_low</sub> = 1.67 V (1/3 V<sub>CC</sub>) and V<sub>ref_high</sub> = 3.33 V (2/3 V<sub>CC</sub>).</li>
-    <li><strong>Comparator &amp; Schmitt Trigger Subsystem (Units 2 &amp; 3):</strong> An LM358 dual op-amp detects empty and full states. Positive feedback around the low-level comparator introduces 78 mV hysteresis to suppress droplet noise.</li>
+    <li><strong>Comparator &amp; Schmitt Trigger Subsystem (Units 2 &amp; 3):</strong> An LM358 dual op-amp detects empty and full states. Positive feedback around the low-level comparator introduces 78.1 mV hysteresis to suppress droplet noise.</li>
     <li><strong>Timing &amp; Anti-Slosh Control Subsystem (Unit 5):</strong> An NE555 timer configured with R<sub>A</sub> = 100 k&Omega; and C<sub>1</sub> = 47 &mu;F provides a 5.17-second monostable lockout, masking water splashing when the pump activates, alongside an internal bistable latch holding state between thresholds.</li>
     <li><strong>Transistor Driver &amp; Power Relay Subsystem:</strong> A BC547 NPN transistor operates in deep saturation, energizing a 12V SPDT power relay with a 1N4007 flyback suppression clamp diode.</li>
     <li><strong>Regulated DC Power Supply Subsystem (Unit 5):</strong> An IC 7805 regulator steps down unregulated +12V DC to a stable +5.00V DC rail for sensitive analog and timing circuits.</li>
@@ -457,13 +476,21 @@
 
   <h3 class="sub-title">5.2 Unit 1: Water Conduction &amp; Op-Amp Characteristics</h3>
   <p>
-    Tap water has a finite electrical conductivity due to mineral ions (&kappa; &approx; 100 to 500 &mu;S/cm). When immersed, the resistance between probes is R<sub>water</sub> &approx; 1 k&Omega; to 10 k&Omega;, whereas dry probes in air present an open circuit (&gt; 10 M&Omega;).
+    Tap water has a finite electrical conductivity due to mineral ions (&kappa; &approx; 100 to 500 &mu;S/cm). When immersed, the resistance between probes is R<sub>water</sub> &approx; 1 k&Omega; to 10 k&Omega; (nominal 2.5 k&Omega;), whereas dry probes in air present an open circuit (&gt; 10 M&Omega;).
   </p>
   <div class="formula-box">
-    V_{probe\_dry} = V_{CC} \cdot \left(\frac{R_{pd}}{R_{air} + R_{pd}}\right) \approx 5.0\text{V} \cdot \left(\frac{100\text{k}\Omega}{10\text{M}\Omega + 100\text{k}\Omega}\right) = 0.049\text{ V (Logic 0)}
+    V<sub>probe_dry</sub> = V<sub>CC</sub> &middot;
+    <span class="frac"><span class="num">R<sub>pd</sub></span><span class="den">R<sub>air</sub> + R<sub>pd</sub></span></span>
+    &approx; 5.0 V &middot;
+    <span class="frac"><span class="num">100 k&Omega;</span><span class="den">10 M&Omega; + 100 k&Omega;</span></span>
+    = 0.049 V (Logic 0)
   </div>
   <div class="formula-box">
-    V_{probe\_wet} = V_{CC} \cdot \left(\frac{R_{pd}}{R_{water} + R_{pd}}\right) \approx 5.0\text{V} \cdot \left(\frac{100\text{k}\Omega}{2.5\text{k}\Omega + 100\text{k}\Omega}\right) = 4.878\text{ V (Logic 1)}
+    V<sub>probe_wet</sub> = V<sub>CC</sub> &middot;
+    <span class="frac"><span class="num">R<sub>pd</sub></span><span class="den">R<sub>water</sub> + R<sub>pd</sub></span></span>
+    &approx; 5.0 V &middot;
+    <span class="frac"><span class="num">100 k&Omega;</span><span class="den">2.5 k&Omega; + 100 k&Omega;</span></span>
+    = 4.878 V (Logic 1)
   </div>
   <p>
     The <strong>LM358 op-amp</strong> is uniquely suited for this interface: its input stage uses PNP differential transistors, allowing its common-mode input range to include ground (0.0 V), while its input resistance (&gt; 2 M&Omega;) introduces virtually zero loading error on the probe divider.
@@ -480,15 +507,23 @@
     To establish stable switching thresholds, a precision 3-resistor voltage divider is connected between the regulated V<sub>CC</sub> (+5.00 V) and ground. Using three equal precision metal-film resistors (R<sub>1</sub> = R<sub>2</sub> = R<sub>3</sub> = 10 k&Omega;, 1% tolerance):
   </p>
   <div class="formula-box">
-    R_{total} = R_1 + R_2 + R_3 = 10\text{ k}\Omega + 10\text{ k}\Omega + 10\text{ k}\Omega = 30\text{ k}\Omega
+    R<sub>total</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub> = 10 k&Omega; + 10 k&Omega; + 10 k&Omega; = 30 k&Omega;
   </div>
   <p>The lower setpoint voltage (Tap 2, for minimum water detection) is:</p>
   <div class="formula-box">
-    V_{ref\_low} = V_{CC} \cdot \frac{R_3}{R_{total}} = 5.00\text{ V} \cdot \frac{10\text{ k}\Omega}{30\text{ k}\Omega} = \frac{1}{3} V_{CC} = 1.667\text{ V}
+    V<sub>ref_low</sub> = V<sub>CC</sub> &middot;
+    <span class="frac"><span class="num">R<sub>3</sub></span><span class="den">R<sub>total</sub></span></span>
+    = 5.00 V &middot;
+    <span class="frac"><span class="num">10 k&Omega;</span><span class="den">30 k&Omega;</span></span>
+    = <span class="frac"><span class="num">1</span><span class="den">3</span></span> V<sub>CC</sub> = 1.667 V
   </div>
   <p>The upper setpoint voltage (Tap 1, for maximum water cutoff) is:</p>
   <div class="formula-box">
-    V_{ref\_high} = V_{CC} \cdot \frac{R_2 + R_3}{R_{total}} = 5.00\text{ V} \cdot \frac{20\text{ k}\Omega}{30\text{ k}\Omega} = \frac{2}{3} V_{CC} = 3.333\text{ V}
+    V<sub>ref_high</sub> = V<sub>CC</sub> &middot;
+    <span class="frac"><span class="num">R<sub>2</sub> + R<sub>3</sub></span><span class="den">R<sub>total</sub></span></span>
+    = 5.00 V &middot;
+    <span class="frac"><span class="num">20 k&Omega;</span><span class="den">30 k&Omega;</span></span>
+    = <span class="frac"><span class="num">2</span><span class="den">3</span></span> V<sub>CC</sub> = 3.333 V
   </div>
 
   <h3 class="sub-title">Dual Comparator Architecture (LM358)</h3>
@@ -497,12 +532,12 @@
   </p>
   <ul>
     <li>
-      <strong>Comparator 1 (Low-Level Detector, Op-Amp 1):</strong> Configured as an inverting comparator with its inverting pin (Pin 2) biased at V<sub>ref_low</sub> = 1.67 V. The non-inverting pin (Pin 3) receives the conditioned signal from the Low Probe.
-      <br>• When water drops below the low probe, the probe becomes dry (V<sub>L</sub> &approx; 0.05 V &lt; 1.67 V). The output swings LOW, delivering an active-low trigger pulse to the NE555 timer.
+      <strong>Comparator 1 (Low-Level Detector, U1:A):</strong> Configured as a non-inverting comparator with positive feedback (Schmitt trigger), with its inverting pin (Pin 2) biased at V<sub>ref_low</sub> = 1.67 V and non-inverting pin (Pin 3) receiving the Low Probe signal.
+      <br>• When water drops below the low probe, the probe becomes dry (V<sub>L</sub> &approx; 0.05 V &lt; 1.67 V). The output swings LOW (0.05 V), delivering an active-low trigger pulse to NE555 Pin 2 (TRIG).
     </li>
     <li>
-      <strong>Comparator 2 (High-Level Detector, Op-Amp 2):</strong> Configured as an inverting comparator with its inverting pin (Pin 6) biased at V<sub>ref_high</sub> = 3.33 V. The non-inverting pin (Pin 5) receives the signal from the High Probe.
-      <br>• When water rises and contacts the high probe (V<sub>H</sub> &approx; 4.88 V &gt; 3.33 V), Op-Amp 2 saturates to positive rail (+3.80 V), driving the NE555 reset pin to shut down the pump motor.
+      <strong>Comparator 2 (High-Level Detector, U1:B):</strong> Configured with its inverting pin (Pin 6) biased at V<sub>ref_high</sub> = 3.33 V and non-inverting pin (Pin 5) receiving the High Probe signal.
+      <br>• When water rises and contacts the high probe (V<sub>H</sub> &approx; 4.88 V &gt; 3.33 V), U1:B saturates to positive rail (+3.80 V), triggering the NE555 reset and high-level LED/buzzer alarm.
     </li>
   </ul>
 
@@ -511,7 +546,7 @@
     Operating open-loop, the differential transfer characteristic is governed by:
   </p>
   <div class="formula-box">
-    V_{out} = A_{OL} \cdot (V^+ - V^-) \quad \text{where } A_{OL} \ge 100,000 \text{ (100 dB)}
+    V<sub>out</sub> = A<sub>OL</sub> &middot; (V<sup>+</sup> &minus; V<sup>&minus;</sup>), &nbsp;&nbsp;where A<sub>OL</sub> &ge; 100,000 (100 dB)
   </div>
   <p>
     For any differential input magnitude exceeding |V<sup>+</sup> - V<sup>-</sup>| &ge; 50 &mu;V, the output is driven into hard saturation. Powered from a single +5V supply:
@@ -541,21 +576,26 @@
     To create an unbreachable hysteresis band, positive feedback resistor R<sub>f</sub> = 470 k&Omega; is connected between output (Pin 1) and non-inverting input (Pin 3), with input series resistor R<sub>in</sub> = 10 k&Omega;. Applying nodal superposition at node V<sup>+</sup>:
   </p>
   <div class="formula-box">
-    V^+ = V_{in} \cdot \left(\frac{R_f}{R_{in} + R_f}\right) + V_{out} \cdot \left(\frac{R_{in}}{R_{in} + R_f}\right)
+    V<sup>+</sup> = V<sub>in</sub> &middot;
+    <span class="frac"><span class="num">R<sub>f</sub></span><span class="den">R<sub>in</sub> + R<sub>f</sub></span></span>
+    + V<sub>out</sub> &middot;
+    <span class="frac"><span class="num">R<sub>in</sub></span><span class="den">R<sub>in</sub> + R<sub>f</sub></span></span>
   </div>
-  <p>Switching occurs when V<sup>+</sup> equals reference setpoint V<sub>ref_low</sub> (1.667 V):</p>
+  <p>Switching occurs around reference setpoint V<sub>ref_low</sub> (1.667 V) with hysteresis band &Delta;V<sub>H</sub>:</p>
   <div class="formula-box">
-    V_{UTP} = V_{ref\_low} \cdot \left(1 + \frac{R_{in}}{R_f}\right) - V_{OL} \cdot \left(\frac{R_{in}}{R_f}\right) \approx 1.667\text{V} \cdot \left(1 + \frac{10\text{k}}{470\text{k}}\right) = 1.706\text{ V}
+    &Delta;V<sub>H</sub> =
+    <span class="frac"><span class="num">R<sub>in</sub></span><span class="den">R<sub>in</sub> + R<sub>f</sub></span></span>
+    &middot; (V<sub>OH</sub> &minus; V<sub>OL</sub>) =
+    <span class="frac"><span class="num">10 k&Omega;</span><span class="den">480 k&Omega;</span></span>
+    &middot; (3.80 V &minus; 0.05 V) = 78.1 mV
   </div>
   <div class="formula-box">
-    V_{LTP} = V_{ref\_low} \cdot \left(1 + \frac{R_{in}}{R_f}\right) - V_{OH} \cdot \left(\frac{R_{in}}{R_f}\right) \approx 1.706\text{V} - 3.80\text{V} \cdot \left(\frac{10\text{k}}{470\text{k}}\right) = 1.628\text{ V}
-  </div>
-  <p>The resulting hysteresis window is:</p>
-  <div class="formula-box">
-    \Delta V_H = V_{UTP} - V_{LTP} = \frac{R_{in}}{R_{in} + R_f} \cdot (V_{OH} - V_{OL}) = \frac{10}{480} \cdot (3.80 - 0.05) = 78.1\text{ mV}
+    V<sub>UTP</sub> = V<sub>ref_low</sub> + <span class="frac"><span class="num">&Delta;V<sub>H</sub></span><span class="den">2</span></span> = 1.667 V + 0.039 V = 1.706 V
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    V<sub>LTP</sub> = V<sub>ref_low</sub> &minus; <span class="frac"><span class="num">&Delta;V<sub>H</sub></span><span class="den">2</span></span> = 1.667 V &minus; 0.039 V = 1.628 V
   </div>
   <p>
-    Any water ripple noise within &plusmn;39.0 mV of the threshold is completely ignored.
+    Any water ripple noise within &plusmn;39.0 mV of the threshold is completely ignored, preventing destructive relay chatter.
   </p>
 
   <!-- ========================================== -->
@@ -576,19 +616,23 @@
     Timing capacitor C<sub>1</sub> charges from 0 V toward V<sub>CC</sub> through resistor R<sub>A</sub>. The instantaneous voltage across C<sub>1</sub> is:
   </p>
   <div class="formula-box">
-    v_C(t) = V_{CC} \cdot \left(1 - e^{-t / (R_A C_1)}\right)
+    v<sub>C</sub>(t) = V<sub>CC</sub> &middot; (1 &minus; e<sup>&minus;t / (R<sub>A</sub>C<sub>1</sub>)</sup>)
   </div>
   <p>The timer output remains HIGH until v<sub>C</sub>(t) reaches the internal 555 threshold comparator level (2/3 V<sub>CC</sub>):</p>
   <div class="formula-box">
-    \frac{2}{3} V_{CC} = V_{CC} \cdot \left(1 - e^{-T / (R_A C_1)}\right) \implies e^{-T / (R_A C_1)} = \frac{1}{3}
+    <span class="frac"><span class="num">2</span><span class="den">3</span></span> V<sub>CC</sub> = V<sub>CC</sub> &middot; (1 &minus; e<sup>&minus;T / (R<sub>A</sub>C<sub>1</sub>)</sup>)
+    &nbsp;&rArr;&nbsp;
+    e<sup>&minus;T / (R<sub>A</sub>C<sub>1</sub>)</sup> = <span class="frac"><span class="num">1</span><span class="den">3</span></span>
   </div>
   <p>Taking the natural logarithm of both sides:</p>
   <div class="formula-box">
-    -\frac{T}{R_A C_1} = \ln\left(\frac{1}{3}\right) = -\ln(3) \approx -1.0986 \implies T = 1.0986 \cdot R_A \cdot C_1 \approx 1.1 \cdot R_A \cdot C_1
+    &minus;<span class="frac"><span class="num">T</span><span class="den">R<sub>A</sub>C<sub>1</sub></span></span> = ln(<span class="frac"><span class="num">1</span><span class="den">3</span></span>) = &minus;ln(3) &approx; &minus;1.0986
+    &nbsp;&rArr;&nbsp;
+    T = 1.0986 &middot; R<sub>A</sub> &middot; C<sub>1</sub> &approx; 1.1 &middot; R<sub>A</sub> &middot; C<sub>1</sub>
   </div>
   <p>Selecting R<sub>A</sub> = 100 k&Omega; and C<sub>1</sub> = 47 &mu;F:</p>
   <div class="formula-box">
-    T_{delay} = 1.1 \cdot (100 \times 10^3\ \Omega) \cdot (47 \times 10^{-6}\ \text{F}) = 5.17\text{ seconds}
+    T<sub>delay</sub> = 1.1 &middot; (100 &times; 10<sup>3</sup> &Omega;) &middot; (47 &times; 10<sup>&minus;6</sup> F) = 5.17 seconds
   </div>
 
   <h3 class="sub-title">Internal Bistable RS Memory Latch Action</h3>
@@ -617,13 +661,13 @@
     The total load current drawn by the 5V control circuitry (LM358, NE555, resistor dividers, LEDs) is I<sub>load</sub> &approx; 35 mA. Powered from an unregulated 12V input:
   </p>
   <div class="formula-box">
-    P_{D(7805)} = (V_{in} - V_{out}) \cdot I_{load} + V_{in} \cdot I_Q = (12\text{V} - 5\text{V}) \cdot 0.035\text{A} + (12\text{V} \cdot 0.005\text{A}) = 0.305\text{ W}
+    P<sub>D(7805)</sub> = (V<sub>in</sub> &minus; V<sub>out</sub>) &middot; I<sub>load</sub> + (V<sub>in</sub> &middot; I<sub>Q</sub>) = (12 V &minus; 5 V) &middot; 0.035 A + (12 V &middot; 0.005 A) = 0.305 W
   </div>
   <p>
     In the TO-220 package, junction-to-ambient thermal resistance is R<sub>&theta;JA</sub> = 65 &deg;C/W. At an ambient temperature of T<sub>A</sub> = 25 &deg;C:
   </p>
   <div class="formula-box">
-    T_J = T_A + (P_D \cdot R_{\theta JA}) = 25^\circ\text{C} + (0.305\text{W} \cdot 65^\circ\text{C/W}) = 44.8^\circ\text{C}
+    T<sub>J</sub> = T<sub>A</sub> + (P<sub>D</sub> &middot; R<sub>&theta;JA</sub>) = 25 &deg;C + (0.305 W &middot; 65 &deg;C/W) = 44.8 &deg;C
   </div>
   <p>
     Because T<sub>J</sub> = 44.8 &deg;C is well below the maximum silicon rating of 125 &deg;C, the regulator operates safely in free air without a heatsink.
@@ -784,7 +828,10 @@
   <!-- ========================================== -->
   <div class="page-break"></div>
 
-  <h2 class="section-title">6. Implementation — Driver Stage &amp; Electrolysis Prevention</h2>
+  <h2 class="section-title">6. Implementation — Multisim CAD, Driver Stage &amp; Electrolysis Prevention</h2>
+  <div class="diagram-container">
+    <img src="multisim_circuit_diagram_neat.svg" style="width: 100%; max-height: 68mm;" alt="NI Multisim Full Circuit Diagram">
+  </div>
   <h3 class="sub-title">6.2 Transistor Deep Saturation Engineering</h3>
   <p>
     To ensure minimum power loss and prevent thermal runaway in the <strong>BC547 NPN driver transistor</strong>, the base drive current must force the device into deep saturation (V<sub>CE(sat)</sub> &le; 0.1 V).
@@ -792,17 +839,22 @@
   <ul>
     <li>Relay coil resistance: R<sub>coil</sub> = 400 &Omega; at 12V. Collector current:
       <div class="formula-box">
-        I_C = \frac{V_{supply} - V_{CE(sat)}}{R_{coil}} = \frac{12.0\text{V} - 0.1\text{V}}{400\ \Omega} = 29.75\text{ mA}
+        I<sub>C</sub> =
+        <span class="frac"><span class="num">V<sub>supply</sub> &minus; V<sub>CE(sat)</sub></span><span class="den">R<sub>coil</sub></span></span>
+        = <span class="frac"><span class="num">12.0 V &minus; 0.1 V</span><span class="den">400 &Omega;</span></span>
+        = 29.75 mA
       </div>
     </li>
     <li>The 555 output voltage is V<sub>OH</sub> &approx; 3.6 V. With base resistor R<sub>B</sub> = 1 k&Omega; and V<sub>BE(sat)</sub> = 0.7 V:
       <div class="formula-box">
-        I_B = \frac{V_{OH} - V_{BE(sat)}}{R_B} = \frac{3.60\text{V} - 0.70\text{V}}{1000\ \Omega} = 2.90\text{ mA}
-      </div>
-    </li>
-    <li>Minimum base current required for saturation:
-      <div class="formula-box">
-        I_{B(min)} = \frac{I_C}{h_{FE(min)}} = \frac{29.75\text{ mA}}{110} = 0.270\text{ mA}
+        I<sub>B</sub> =
+        <span class="frac"><span class="num">V<sub>OH</sub> &minus; V<sub>BE(sat)</sub></span><span class="den">R<sub>B</sub></span></span>
+        = <span class="frac"><span class="num">3.60 V &minus; 0.70 V</span><span class="den">1000 &Omega;</span></span>
+        = 2.90 mA
+        &nbsp;&nbsp;|&nbsp;&nbsp;
+        I<sub>B(min)</sub> = <span class="frac"><span class="num">I<sub>C</sub></span><span class="den">h<sub>FE(min)</sub></span></span>
+        = <span class="frac"><span class="num">29.75 mA</span><span class="den">110</span></span>
+        = 0.270 mA
       </div>
     </li>
   </ul>
@@ -812,29 +864,19 @@
 
   <h3 class="sub-title">6.3 Flyback Diode Inductive Protection</h3>
   <p>
-    When the BC547 switches OFF, the relay coil's magnetic field collapses rapidly. In accordance with Lenz's law, an inductive back-EMF spike of magnitude:
-  </p>
-  <div class="formula-box">
-    v_L(t) = -L \frac{di}{dt} \quad (> 100\text{ V})
-  </div>
-  <p>
-    appears at the collector node. Without protection, this transient exceeds the BC547 breakdown rating (V<sub>CEO</sub> = 45 V), causing junction destruction. A <strong>1N4007 fast rectifier diode</strong> is connected antiparallel across the coil (cathode to +12V, anode to collector). The back-EMF forward-biases the diode, clamping the collector voltage safely to V<sub>CC</sub> + V<sub>F</sub> = 12.0 V + 0.7 V = 12.7 V.
+    When the BC547 switches OFF, the relay coil's magnetic field collapses rapidly. By Lenz's law, an inductive back-EMF spike of magnitude <strong>v<sub>L</sub>(t) = &minus;L &middot; (di/dt) (&gt; 100 V)</strong> appears at the collector node, exceeding the BC547 breakdown rating (V<sub>CEO</sub> = 45 V). A <strong>1N4007 rectifier diode</strong> connected antiparallel across the coil (cathode to +12V, anode to collector) clamps the collector voltage safely to V<sub>CC</sub> + V<sub>F</sub> = 12.0 V + 0.7 V = 12.7 V.
   </p>
 
   <h3 class="sub-title">6.4 Probe Electrolysis Prevention Analysis</h3>
   <p>
-    In DC water sensing, anode oxidation causes rapid copper wire degradation (Cu &rarr; Cu<sup>2+</sup> + 2e<sup>-</sup>). This design neutralizes electrolysis through three academic techniques:
+    In DC water sensing, anode oxidation causes rapid copper wire degradation (Cu &rarr; Cu<sup>2+</sup> + 2e<sup>&minus;</sup>). This design neutralizes electrolysis through three techniques: <strong>(1) Marine SS304 Stainless Steel Electrodes</strong> forming a passive Cr<sub>2</sub>O<sub>3</sub> oxide film; <strong>(2) Microampere Current Limiting</strong> via 100 k&Omega; pull-down resistors:
   </p>
-  <ol>
-    <li><strong>Marine SS304 Stainless Steel Electrodes:</strong> Stainless steel contains &gt; 18% Chromium, which spontaneously forms an impervious Cr<sub>2</sub>O<sub>3</sub> passivation film that resists electrochemical oxidation.</li>
-    <li><strong>Microampere Current Limiting:</strong> The 100 k&Omega; pull-down resistor restricts maximum current to:
-      <div class="formula-box">
-        I_{probe} = \frac{5.00\text{ V}}{2.5\text{ k}\Omega + 100\text{ k}\Omega} = 48.7\ \mu\text{A}
-      </div>
-      At 48.7 &mu;A, ionic mass transfer is under 0.01 mg/year, providing a maintenance-free lifespan exceeding 5 years.
-    </li>
-    <li><strong>Heat-Shrink Insulation:</strong> Probes are insulated along their entire length with heat-shrink tubing, exposing only the bottom 2 mm tip to prevent splash shorting.</li>
-  </ol>
+  <div class="formula-box">
+    I<sub>probe</sub> = <span class="frac"><span class="num">5.00 V</span><span class="den">2.5 k&Omega; + 100 k&Omega;</span></span> = 48.7 &mu;A &nbsp;(&lt; 0.01 mg/year ionic transfer; &gt; 5-year probe lifespan)
+  </div>
+  <p>
+    and <strong>(3) Heat-Shrink Tip Insulation</strong> exposing only the bottom 2 mm tip to prevent splash shorting.
+  </p>
 
   <!-- ========================================== -->
   <!-- PAGE 11: 7. RESULTS & DISCUSSION           -->
@@ -929,7 +971,7 @@
         <td style="text-align: center;">DRY (0.05V)</td>
         <td style="text-align: center; color: #dc2626; font-weight: bold;">SET (High)</td>
         <td style="text-align: center; color: #047857; font-weight: bold;">PUMP ON (12V)</td>
-        <td>Red LED ON, Blue LED ON</td>
+        <td>LOW LEVEL LED + PUMP ON LED</td>
       </tr>
       <tr>
         <td><b>20% to 85% (Rising)</b></td>
@@ -937,7 +979,7 @@
         <td style="text-align: center;">DRY (0.05V)</td>
         <td style="text-align: center; color: #2563eb; font-weight: bold;">LATCHED</td>
         <td style="text-align: center; color: #047857; font-weight: bold;">PUMP ON</td>
-        <td>Amber LED ON, Blue LED ON</td>
+        <td>PUMP ON LED (Filling State)</td>
       </tr>
       <tr>
         <td><b>&ge; 85% (Full)</b></td>
@@ -945,7 +987,7 @@
         <td style="text-align: center;">WET (4.86V)</td>
         <td style="text-align: center; color: #475569; font-weight: bold;">RESET (Low)</td>
         <td style="text-align: center; color: #dc2626; font-weight: bold;">PUMP OFF</td>
-        <td>Green LED ON, Buzzer Tone</td>
+        <td>HIGH LEVEL + PUMP OFF + Buzzer</td>
       </tr>
       <tr>
         <td><b>85% to 20% (Draining)</b></td>
@@ -953,7 +995,7 @@
         <td style="text-align: center;">DRY (0.05V)</td>
         <td style="text-align: center; color: #2563eb; font-weight: bold;">LATCHED</td>
         <td style="text-align: center; color: #dc2626; font-weight: bold;">PUMP OFF</td>
-        <td>Amber LED ON, Pump Standby</td>
+        <td>PUMP OFF LED (Standby)</td>
       </tr>
     </tbody>
   </table>
@@ -990,91 +1032,110 @@
     <li>Robert F. Coughlin and Frederick F. Driscoll, <em>Operational Amplifiers and Linear Integrated Circuits</em>, 6th ed., Prentice Hall, 2001.</li>
   </ol>
 
-  <h2 class="section-title">Individual Contribution Declaration &amp; Rubrics</h2>
-  <table>
+  <h2 class="section-title">Evaluation Rubrics (Total: 40 Marks) &amp; Individual Contribution</h2>
+  <table style="font-size: 7.2pt; line-height: 1.15;">
     <thead>
       <tr>
-        <th style="width: 30%;">Evaluation Component</th>
-        <th style="width: 10%; text-align: center;">Marks</th>
-        <th style="width: 10%; text-align: center;">CO</th>
-        <th style="width: 22%;">Student Lead</th>
-        <th style="width: 28%;">Evaluation Focus Area</th>
+        <th style="width: 24%;">Rubric Category</th>
+        <th style="width: 34%;">Component / Criteria</th>
+        <th style="width: 8%; text-align: center;">Marks</th>
+        <th style="width: 10%; text-align: center;">COs</th>
+        <th style="width: 24%;">Assigned Focus / Lead</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><b>Problem Understanding</b></td>
+        <td rowspan="6"><b>A. Project Development<br>(25 Marks)</b></td>
+        <td>Problem Understanding</td>
         <td style="text-align: center;">4</td>
         <td style="text-align: center;">CO2</td>
-        <td>Vikas K S</td>
-        <td>System architecture &amp; analog LIC requirements</td>
+        <td>Vikas K S (System Req.)</td>
       </tr>
       <tr>
-        <td><b>Design &amp; Methodology</b></td>
+        <td>Design &amp; Methodology</td>
         <td style="text-align: center;">5</td>
         <td style="text-align: center;">CO4</td>
-        <td>Nandan S L</td>
-        <td>Op-amp Schmitt hysteresis &amp; 555 RC derivations</td>
+        <td>Nandan S L (Schmitt/555)</td>
       </tr>
       <tr>
-        <td><b>Implementation (All Units)</b></td>
+        <td>Implementation (All Units Coverage)</td>
         <td style="text-align: center;">6</td>
         <td style="text-align: center;">CO4</td>
-        <td>All Members</td>
-        <td>Coverage of Units 1, 2, 3, 5 &amp; hardware wiring</td>
+        <td>All Members (Units 1,2,3,5)</td>
       </tr>
       <tr>
-        <td><b>Functionality &amp; Integration</b></td>
+        <td>Functionality &amp; Integration</td>
         <td style="text-align: center;">5</td>
         <td style="text-align: center;">CO5</td>
-        <td>Meghana P</td>
-        <td>LM358, NE555, 7805 &amp; relay pump coupling</td>
+        <td>Meghana P (IC Coupling)</td>
       </tr>
       <tr>
-        <td><b>Innovation / Enhancements</b></td>
+        <td>Innovation / Enhancements</td>
         <td style="text-align: center;">3</td>
         <td style="text-align: center;">CO6</td>
-        <td>Keerthana R F</td>
-        <td>Anti-slosh debounce, SS304 probes &amp; SCADA cockpit</td>
+        <td>Keerthana R F (SS304/GUI)</td>
       </tr>
       <tr>
-        <td><b>Report Quality</b></td>
+        <td>Report Quality</td>
         <td style="text-align: center;">2</td>
         <td style="text-align: center;">CO6</td>
-        <td>Keerthana R F</td>
-        <td>Strict 12-page ceiling, typography &amp; diagrams</td>
+        <td>Keerthana R F (12-Pg Format)</td>
       </tr>
       <tr>
-        <td><b>Demonstration &amp; Viva Voce</b></td>
-        <td style="text-align: center;">5</td>
-        <td style="text-align: center;">CO2, CO5</td>
-        <td>All Members</td>
-        <td>Working prototype testbench &amp; oral defense</td>
+        <td rowspan="2"><b>B. Demonstration &amp; Viva<br>(5 Marks)</b></td>
+        <td>Demonstration</td>
+        <td style="text-align: center;">3</td>
+        <td style="text-align: center;">CO5</td>
+        <td>All Members (Live Model)</td>
       </tr>
       <tr>
-        <td><b>Individual Contribution</b></td>
-        <td style="text-align: center;">10</td>
-        <td style="text-align: center;">CO3,4,6</td>
-        <td>All Members</td>
-        <td>Individual tasks &amp; equal 25% distribution</td>
+        <td>Viva Voce</td>
+        <td style="text-align: center;">2</td>
+        <td style="text-align: center;">CO2</td>
+        <td>All Members (Oral Defense)</td>
+      </tr>
+      <tr>
+        <td rowspan="4"><b>C. Individual Contribution<br>(10 Marks)</b></td>
+        <td>Technical Contribution</td>
+        <td style="text-align: center;">4</td>
+        <td style="text-align: center;">CO4</td>
+        <td>All Members (Subsystem)</td>
+      </tr>
+      <tr>
+        <td>Participation &amp; Teamwork</td>
+        <td style="text-align: center;">2</td>
+        <td style="text-align: center;">CO6</td>
+        <td>All Members (14 Weeks)</td>
+      </tr>
+      <tr>
+        <td>Understanding of Project</td>
+        <td style="text-align: center;">2</td>
+        <td style="text-align: center;">CO3</td>
+        <td>All Members (Full Circuit)</td>
+      </tr>
+      <tr>
+        <td>Documentation Contribution</td>
+        <td style="text-align: center;">2</td>
+        <td style="text-align: center;">CO6</td>
+        <td>All Members (25% Share)</td>
       </tr>
       <tr style="background-color: #f1f5f9; font-weight: bold;">
-        <td>TOTAL EVALUATION MARKS</td>
+        <td colspan="2">TOTAL EVALUATION RUBRIC MARKS</td>
         <td style="text-align: center; color: #1e3a8a;">40 / 40</td>
         <td style="text-align: center;">CO2–CO6</td>
-        <td colspan="2">Comprehensive University PBL Submission</td>
+        <td>GMU Standard Rubric</td>
       </tr>
     </tbody>
   </table>
 
-  <h3 class="sub-title" style="margin-top: 4px;">Student Contribution Declaration Table</h3>
-  <table>
+  <h3 class="sub-title" style="margin-top: 3px;">Individual Contribution Declaration Table</h3>
+  <table style="font-size: 7.4pt; line-height: 1.15;">
     <thead>
       <tr>
-        <th style="width: 22%;">Name</th>
-        <th style="width: 20%;">Role</th>
-        <th style="width: 36%;">Technical Deliverable Contribution</th>
-        <th style="width: 10%; text-align: center;">% Share</th>
+        <th style="width: 20%;">Name</th>
+        <th style="width: 18%;">Role</th>
+        <th style="width: 40%;">Contribution</th>
+        <th style="width: 10%; text-align: center;">% Contribution</th>
         <th style="width: 12%; text-align: center;">Signature</th>
       </tr>
     </thead>
@@ -1082,7 +1143,7 @@
       <tr>
         <td><b>Vikas K S</b></td>
         <td>Team Lead</td>
-        <td>Architecture, IC 7805 Power Supply &amp; Top Integration</td>
+        <td>System Architecture, IC 7805 Power Supply &amp; Integration</td>
         <td style="text-align: center; font-weight: bold;">25%</td>
         <td style="text-align: center;">__________</td>
       </tr>
@@ -1103,7 +1164,7 @@
       <tr>
         <td><b>Keerthana R F</b></td>
         <td>Actuator Lead</td>
-        <td>BC547 Relay Driver, 1N4007 Snubber, Python Sim &amp; Report</td>
+        <td>BC547 Relay Driver, 1N4007 Snubber, Multisim &amp; Report</td>
         <td style="text-align: center; font-weight: bold;">25%</td>
         <td style="text-align: center;">__________</td>
       </tr>

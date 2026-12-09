@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 350" width="100%" height="100%">
+  <defs>
+    <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1e3a8a"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <filter id="cardShad" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <style>
+    .hdr-t { font-family: 'Liberation Sans', Arial, sans-serif; font-size: 14px; font-weight: 800; fill: #ffffff; }
+    .hdr-s { font-family: 'Liberation Sans', Arial, sans-serif; font-size: 9.5px; font-weight: 600; fill: #e0f2fe; }
+    .blk-h { font-family: 'Liberation Sans', Arial, sans-serif; font-size: 10px; font-weight: 800; fill: #ffffff; }
+    .blk-t { font-family: 'Liberation Sans', Arial, sans-serif; font-size: 9.5px; font-weight: 700; fill: #0f172a; }
+    .blk-d { font-family: 'Liberation Sans', Arial, sans-serif; font-size: 8.5px; fill: #334155; }
+    .utag  { font-family: 'Liberation Sans', Arial, sans-serif; font-size: 7.5px; font-weight: 800; fill: #ffffff; }
+    .wlbl  { font-family: 'Liberation Sans', Arial, sans-serif; font-size: 6.5px; font-weight: 700; fill: #1e3a8a; }
+  </style>
+
+  <!-- Canvas Background -->
+  <rect width="960" height="350" fill="#ffffff" rx="6"/>
+  <rect x="4" y="4" width="952" height="342" fill="none" stroke="#cbd5e1" stroke-width="1.2" rx="6"/>
+
+  <!-- Top Header Banner -->
+  <rect x="12" y="10" width="936" height="40" rx="5" fill="url(#hdrGrad)" filter="url(#cardShad)"/>
+  <text x="26" y="27" class="hdr-t">SYSTEM ARCHITECTURE: AUTOMATIC WATER-LEVEL CONTROLLER (OP-AMP + 555 TIMER)</text>
+  <text x="26" y="42" class="hdr-s">GM University | Dept. of ECE | Course: UE25EC3502 (Linear Integrated Circuits with Practice) | Units 1, 2, 3 &amp; 5</text>
+
+  <!-- STAGE 1: WATER SENSORS (UNIT 1) -->
+  <g transform="translate(16, 65)">
+    <rect width="160" height="175" rx="6" fill="#f8fafc" stroke="#0284c7" stroke-width="1.8" filter="url(#cardShad)"/>
+    <rect width="160" height="24" rx="5" fill="#0284c7"/>
+    <text x="10" y="16" class="blk-h">1. SENSOR PROBES</text>
+    <rect x="115" y="5" width="38" height="14" rx="3" fill="#0369a1"/>
+    <text x="134" y="15" class="utag" text-anchor="middle">UNIT 1</text>
+
+    <rect x="10" y="34" width="140" height="42" rx="4" fill="#ffffff" stroke="#bae6fd"/>
+    <text x="16" y="49" class="blk-t">SS304 Tank Electrodes</text>
+    <text x="16" y="61" class="blk-d">COM (+5V), LOW, HIGH</text>
+    <text x="16" y="72" class="blk-d">Anti-corrosion passive film</text>
+
+    <rect x="10" y="83" width="140" height="42" rx="4" fill="#ffffff" stroke="#bae6fd"/>
+    <text x="16" y="98" class="blk-t">Pull-Down Conditioning</text>
+    <text x="16" y="110" class="blk-d">100 kΩ &amp; 0.1 µF RF filter</text>
+    <text x="16" y="121" class="blk-d">I_probe = 48.7 µA (&lt; 50 µA)</text>
+
+    <rect x="10" y="132" width="140" height="34" rx="4" fill="#ecfdf5" stroke="#a7f3d0"/>
+    <text x="16" y="146" class="blk-t" fill="#065f46">Dry: 0.05 V (Logic 0)</text>
+    <text x="16" y="159" class="blk-t" fill="#065f46">Wet: 4.88 V (Logic 1)</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M 176 150 L 202 150" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#arrBlue)" fill="none"/>
+  <text x="189" y="142" class="wlbl" text-anchor="middle">V_L, V_H</text>
+
+  <!-- STAGE 2: COMPARATORS & SCHMITT TRIGGER (UNITS 2 & 3) -->
+  <g transform="translate(204, 65)">
+    <rect width="190" height="175" rx="6" fill="#f8fafc" stroke="#1e3a8a" stroke-width="1.8" filter="url(#cardShad)"/>
+    <rect width="190" height="24" rx="5" fill="#1e3a8a"/>
+    <text x="10" y="16" class="blk-h">2. LM358 COMPARATORS</text>
+    <rect x="132" y="5" width="52" height="14" rx="3" fill="#4f46e5"/>
+    <text x="158" y="15" class="utag" text-anchor="middle">UNIT 2 &amp; 3</text>
+
+    <rect x="10" y="34" width="170" height="42" rx="4" fill="#ffffff" stroke="#c7d2fe"/>
+    <text x="16" y="49" class="blk-t">Precision Ref. Divider</text>
+    <text x="16" y="61" class="blk-d">Three 10 kΩ (1% Metal Film)</text>
+    <text x="16" y="72" class="blk-d">V_ref1 = 1.67V | V_ref2 = 3.33V</text>
+
+    <rect x="10" y="83" width="170" height="44" rx="4" fill="#faf5ff" stroke="#d8b4fe"/>
+    <text x="16" y="98" class="blk-t" fill="#6b21a8">U1:A Schmitt Trigger (Low)</text>
+    <text x="16" y="110" class="blk-d">R_in = 10kΩ, R_f = 470kΩ</text>
+    <text x="16" y="121" class="blk-d">V_UTP=1.706V, V_LTP=1.628V</text>
+
+    <rect x="10" y="133" width="170" height="33" rx="4" fill="#ffffff" stroke="#c7d2fe"/>
+    <text x="16" y="147" class="blk-t">U1:B High Level Detector</text>
+    <text x="16" y="159" class="blk-d">Triggers Reset when Tank Full</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <path d="M 394 150 L 422 150" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#arrBlue)" fill="none"/>
+  <text x="408" y="142" class="wlbl" text-anchor="middle">Trig/Rst</text>
+
+  <!-- STAGE 3: NE555 MONOSTABLE & LATCH (UNIT 5) -->
+  <g transform="translate(424, 65)">
+    <rect width="175" height="175" rx="6" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.8" filter="url(#cardShad)"/>
+    <rect width="175" height="24" rx="5" fill="#7c3aed"/>
+    <text x="10" y="16" class="blk-h">3. NE555 TIMER</text>
+    <rect x="128" y="5" width="40" height="14" rx="3" fill="#5b21b6"/>
+    <text x="148" y="15" class="utag" text-anchor="middle">UNIT 5</text>
+
+    <rect x="10" y="34" width="155" height="44" rx="4" fill="#ffffff" stroke="#ddd6fe"/>
+    <text x="16" y="49" class="blk-t">Monostable Anti-Slosh</text>
+    <text x="16" y="61" class="blk-d">R_A = 100 kΩ, C_1 = 47 µF</text>
+    <text x="16" y="72" class="blk-d">T = 1.1·R_A·C_1 = 5.17 s delay</text>
+
+    <rect x="10" y="84" width="155" height="44" rx="4" fill="#ffffff" stroke="#ddd6fe"/>
+    <text x="16" y="99" class="blk-t">Bistable RS Flip-Flop</text>
+    <text x="16" y="111" class="blk-d">Pin 2 (TRIG): Latch Pump ON</text>
+    <text x="16" y="122" class="blk-d">Pin 4 (RST): Latch Pump OFF</text>
+
+    <rect x="10" y="134" width="155" height="32" rx="4" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="16" y="148" class="blk-t" fill="#5b21b6">Pin 3 Output (Debounced)</text>
+    <text x="16" y="160" class="blk-d">V_OH ≈ 3.60 V | V_OL ≈ 0.10 V</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <path d="M 599 150 L 627 150" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#arrBlue)" fill="none"/>
+  <text x="613" y="142" class="wlbl" text-anchor="middle">I_B=2.9mA</text>
+
+  <!-- STAGE 4: DRIVER & RELAY ISOLATION -->
+  <g transform="translate(629, 65)">
+    <rect width="155" height="175" rx="6" fill="#f8fafc" stroke="#b91c1c" stroke-width="1.8" filter="url(#cardShad)"/>
+    <rect width="155" height="24" rx="5" fill="#b91c1c"/>
+    <text x="10" y="16" class="blk-h">4. DRIVER &amp; RELAY</text>
+
+    <rect x="10" y="34" width="135" height="44" rx="4" fill="#ffffff" stroke="#fecaca"/>
+    <text x="16" y="49" class="blk-t">BC547B NPN Switch</text>
+    <text x="16" y="61" class="blk-d">R_B = 1 kΩ, ODF = 10.7×</text>
+    <text x="16" y="72" class="blk-d">I_C = 29.75 mA, V_CE ≤ 0.1V</text>
+
+    <rect x="10" y="84" width="135" height="42" rx="4" fill="#ffffff" stroke="#fecaca"/>
+    <text x="16" y="99" class="blk-t">1N4007 Flyback Clamp</text>
+    <text x="16" y="111" class="blk-d">Antiparallel across coil</text>
+    <text x="16" y="122" class="blk-d">Clamps spike to +12.7 V</text>
+
+    <rect x="10" y="132" width="135" height="34" rx="4" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="16" y="146" class="blk-t" fill="#991b1b">12V SPDT Power Relay</text>
+    <text x="16" y="159" class="blk-d">Isolates 12V motor load</text>
+  </g>
+
+  <!-- Arrow 4 -> 5 -->
+  <path d="M 784 150 L 810 150" stroke="#047857" stroke-width="2.2" marker-end="url(#arrGreen)" fill="none"/>
+  <text x="797" y="142" class="wlbl" fill="#047857" text-anchor="middle">12V</text>
+
+  <!-- STAGE 5: PUMP & INDICATION OUTPUTS -->
+  <g transform="translate(812, 65)">
+    <rect width="136" height="175" rx="6" fill="#f8fafc" stroke="#047857" stroke-width="1.8" filter="url(#cardShad)"/>
+    <rect width="136" height="24" rx="5" fill="#047857"/>
+    <text x="10" y="16" class="blk-h">5. ACTUATOR &amp; UI</text>
+
+    <rect x="8" y="34" width="120" height="44" rx="4" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="14" y="49" class="blk-t" fill="#065f46">12V DC Mini Pump</text>
+    <text x="14" y="61" class="blk-d">3 W, 240 L/Hour</text>
+    <text x="14" y="72" class="blk-d">Sump → Overhead Tank</text>
+
+    <rect x="8" y="84" width="120" height="44" rx="4" fill="#ffffff" stroke="#a7f3d0"/>
+    <text x="14" y="99" class="blk-t">4 Status LEDs</text>
+    <text x="14" y="111" class="blk-d">LOW, HIGH, PUMP ON,</text>
+    <text x="14" y="122" class="blk-d">and PUMP OFF states</text>
+
+    <rect x="8" y="134" width="120" height="32" rx="4" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="14" y="148" class="blk-t" fill="#92400e">5V Piezo Buzzer</text>
+    <text x="14" y="160" class="blk-d">High-water alert tone</text>
+  </g>
+
+  <!-- BOTTOM STAGE 6: REGULATED POWER SUPPLY (UNIT 5) -->
+  <g transform="translate(16, 255)">
+    <rect width="932" height="82" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8" filter="url(#cardShad)"/>
+    <rect width="235" height="82" rx="6" fill="#ea580c"/>
+    <text x="16" y="28" class="blk-h" font-size="11px">6. LINEAR POWER SUPPLY (IC 7805)</text>
+    <rect x="16" y="38" width="44" height="14" rx="3" fill="#9a3412"/>
+    <text x="38" y="48" class="utag" text-anchor="middle">UNIT 5</text>
+    <text x="16" y="68" class="hdr-s" fill="#ffedd5">12V 1.0A SMPS → Dual 12V / +5.00V Rails</text>
+
+    <rect x="250" y="12" width="215" height="58" rx="4" fill="#ffffff" stroke="#fed7aa"/>
+    <text x="260" y="28" class="blk-t">Unregulated +12V DC Bus</text>
+    <text x="260" y="42" class="blk-d">• Directly feeds Relay Coil &amp; 12V Pump</text>
+    <text x="260" y="55" class="blk-d">• Isolates motor inductive sags from 5V ICs</text>
+
+    <rect x="478" y="12" width="225" height="58" rx="4" fill="#ffffff" stroke="#fed7aa"/>
+    <text x="488" y="28" class="blk-t">IC LM7805 (+5.00V ± 2% Rail)</text>
+    <text x="488" y="42" class="blk-d">• C_in = 0.33 µF, C_out = 0.1 µF ceramic</text>
+    <text x="488" y="55" class="blk-d">• P_D = 0.305 W, T_J = 44.8 °C (&lt; 125 °C)</text>
+
+    <rect x="716" y="12" width="204" height="58" rx="4" fill="#ffffff" stroke="#fed7aa"/>
+    <text x="726" y="28" class="blk-t">Power Distribution Targets</text>
+    <text x="726" y="42" class="blk-d">• +5V → Probes, Divider, LM358, NE555</text>
+    <text x="726" y="55" class="blk-d">• +12V → Relay Contact &amp; Submersible Pump</text>
+  </g>
+
+  <!-- Vertical Power Feed Arrows -->
+  <path d="M 95 255 L 95 242" stroke="#ea580c" stroke-width="1.8" marker-end="url(#arrRed)" fill="none"/>
+  <path d="M 300 255 L 300 242" stroke="#ea580c" stroke-width="1.8" marker-end="url(#arrRed)" fill="none"/>
+  <path d="M 510 255 L 510 242" stroke="#ea580c" stroke-width="1.8" marker-end="url(#arrRed)" fill="none"/>
+  <path d="M 705 255 L 705 242" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrRed)" fill="none"/>
+  <path d="M 880 255 L 880 242" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrRed)" fill="none"/>
+</svg>

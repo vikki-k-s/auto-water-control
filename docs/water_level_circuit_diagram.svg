@@ -54,8 +54,8 @@
   <!-- 12V In Wire -->
   <line x1="45" y1="165" x2="95" y2="165" class="wire"/>
   <circle cx="45" cy="165" r="3" class="node"/>
-  <text x="45" y="155" class="label" font-weight="700" fill="#dc2626">+12V DC</text>
-  <text x="45" y="180" class="val">Adapter / Batt</text>
+  <text x="42" y="153" class="label" font-weight="700" fill="#dc2626">+12V DC</text>
+  <text x="42" y="180" class="val" font-size="8.5">SMPS In</text>
 
   <!-- Cin capacitor -->
   <line x1="75" y1="165" x2="75" y2="240" class="wire"/>
@@ -94,24 +94,24 @@
   <text x="45" y="373" class="unit-tag">[Unit 1: Sensing &amp; Biasing]</text>
 
   <!-- Overhead Tank Graphic -->
-  <rect x="55" y="390" width="120" height="150" rx="4" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>
-  <rect x="57" y="450" width="116" height="88" fill="#bae6fd" opacity="0.6"/>
-  <text x="115" y="525" class="title" fill="#0284c7" opacity="0.6" text-anchor="middle">WATER</text>
+  <rect x="55" y="405" width="125" height="135" rx="4" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>
+  <rect x="57" y="455" width="121" height="83" fill="#bae6fd" opacity="0.6"/>
+  <text x="117" y="530" font-family="'Liberation Sans', sans-serif" font-size="12" font-weight="800" fill="#0369a1" text-anchor="middle">WATER TANK</text>
 
   <!-- Probe Common (+5V) -->
-  <line x1="75" y1="380" x2="75" y2="520" stroke="#b45309" stroke-width="2.5"/>
-  <circle cx="75" cy="520" r="3.5" fill="#b45309"/>
-  <text x="75" y="375" class="pin" fill="#b45309" text-anchor="middle">COM (+5V)</text>
+  <line x1="80" y1="396" x2="80" y2="510" stroke="#b45309" stroke-width="2.5"/>
+  <circle cx="80" cy="510" r="3.5" fill="#b45309"/>
+  <text x="74" y="392" class="pin" fill="#b45309" text-anchor="middle">COM (+5V)</text>
 
   <!-- Probe Low -->
-  <line x1="115" y1="380" x2="115" y2="480" stroke="#0284c7" stroke-width="2.5"/>
-  <circle cx="115" cy="480" r="3.5" fill="#0284c7"/>
-  <text x="115" y="375" class="pin" fill="#0284c7" text-anchor="middle">PROBE_L</text>
+  <line x1="118" y1="396" x2="118" y2="480" stroke="#0284c7" stroke-width="2.5"/>
+  <circle cx="118" cy="480" r="3.5" fill="#0284c7"/>
+  <text x="118" y="392" class="pin" fill="#0284c7" text-anchor="middle">LOW</text>
 
   <!-- Probe High -->
-  <line x1="150" y1="380" x2="150" y2="420" stroke="#dc2626" stroke-width="2.5"/>
-  <circle cx="150" cy="420" r="3.5" fill="#dc2626"/>
-  <text x="150" y="375" class="pin" fill="#dc2626" text-anchor="middle">PROBE_H</text>
+  <line x1="154" y1="396" x2="154" y2="430" stroke="#dc2626" stroke-width="2.5"/>
+  <circle cx="154" cy="430" r="3.5" fill="#dc2626"/>
+  <text x="154" y="392" class="pin" fill="#dc2626" text-anchor="middle">HIGH</text>
 
   <!-- Pull-down resistors & noise filters -->
   <text x="60" y="565" class="label" font-weight="600">Interface Network:</text>
@@ -126,10 +126,10 @@
   <text x="295" y="123" class="unit-tag">[Unit 2 &amp; Unit 3: Comparators &amp; Schmitt Trigger Hysteresis]</text>
 
   <!-- Reference Potential Divider (R1, R2, R3 = 10k) -->
-  <text x="300" y="150" class="label" font-weight="700">Reference Divider:</text>
+  <text x="298" y="143" class="label" font-weight="700">Ref. Divider:</text>
   <line x1="330" y1="165" x2="330" y2="295" class="wire"/>
   <circle cx="330" cy="165" r="3" class="node"/>
-  <text x="330" y="158" class="val" fill="#047857">+5V</text>
+  <text x="336" y="162" class="val" fill="#047857" font-weight="700">+5V</text>
 
   <!-- R1 -->
   <rect x="323" y="175" width="14" height="26" class="comp"/>
@@ -212,9 +212,9 @@
 
   <!-- Schmitt Trigger Formulas note -->
   <rect x="295" y="580" width="280" height="55" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
-  <text x="305" y="598" class="val" font-weight="700">Schmitt Trigger Hysteresis Values:</text>
-  <text x="305" y="613" class="val">• V_UTP = 3.33V | V_LTP = 1.67V</text>
-  <text x="305" y="626" class="val">• Hysteresis Band: ΔV = 1.66V (Suppresses Wave Ripples)</text>
+  <text x="305" y="597" class="val" font-weight="700">Schmitt Trigger Hysteresis (U1:A):</text>
+  <text x="305" y="612" class="val">• V_UTP = 1.706 V | V_LTP = 1.628 V</text>
+  <text x="305" y="626" class="val">• Band: ΔV_H = 78.1 mV (Rejects ±39 mV Ripples)</text>
 
   <!-- Section D: NE555 Timer Stage -->
   <rect x="605" y="90" width="220" height="555" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4,4"/>
@@ -228,7 +228,6 @@
 
   <!-- Pins Left: Pin 4 (Reset), Pin 2 (Trigger), Pin 6 (Threshold), Pin 7 (Discharge) -->
   <text x="652" y="318" class="pin">4: RESET</text>
-  <line x1="560" y1="315" x2="645" y2="315" class="wire"/>
 
   <text x="652" y="358" class="pin">2: TRIG</text>
   <line x1="560" y1="360" x2="645" y2="360" class="wire"/>
@@ -237,10 +236,24 @@
   <text x="652" y="423" class="pin">7: DISCH</text>
 
   <!-- Timing components for Pin 6 & 7: Ra = 100k, C = 47uF -->
-  <line x1="645" y1="395" x2="630" y2="395" class="wire"/>
-  <line x1="645" y1="420" x2="630" y2="420" class="wire"/>
-  <line x1="630" y1="395" x2="630" y2="420" class="wire"/>
-  <line x1="630" y1="410" x2="615" y2="410" class="wire"/>
+  <line x1="645" y1="395" x2="628" y2="395" class="wire"/>
+  <line x1="645" y1="420" x2="628" y2="420" class="wire"/>
+  <line x1="628" y1="395" x2="628" y2="420" class="wire"/>
+  <circle cx="628" cy="408" r="3" class="node"/>
+  <!-- Ra (100k) up to +5V -->
+  <line x1="628" y1="408" x2="615" y2="408" class="wire"/>
+  <line x1="615" y1="408" x2="615" y2="185" class="wire"/>
+  <rect x="609" y="210" width="12" height="24" class="comp"/>
+  <text x="625" y="220" class="pin">Ra: 100kΩ</text>
+  <text x="615" y="178" class="pin" fill="#dc2626">+5V</text>
+  <!-- C1 (47uF) down to GND -->
+  <line x1="615" y1="408" x2="615" y2="442" class="wire"/>
+  <line x1="608" y1="442" x2="622" y2="442" class="wire"/>
+  <line x1="608" y1="448" x2="622" y2="448" class="wire"/>
+  <line x1="615" y1="448" x2="615" y2="466" class="wire"/>
+  <line x1="608" y1="466" x2="622" y2="466" class="wire"/>
+  <text x="627" y="452" class="pin">C1: 47µF</text>
+  <text x="627" y="467" class="pin" fill="#2563eb">GND</text>
 
   <!-- Pins Right: Pin 8 (VCC), Pin 3 (OUT), Pin 5 (CV), Pin 1 (GND) -->
   <text x="745" y="318" class="pin">8: VCC</text>
@@ -343,14 +356,16 @@
   <line x1="1040" y1="435" x2="1040" y2="520" class="wire"/>
   <line x1="1040" y1="520" x2="1035" y2="520" class="wire"/>
 
-  <!-- Status Indicator LEDs Box -->
-  <rect x="855" y="575" width="200" height="60" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
-  <circle cx="875" cy="595" r="5" fill="#22c55e"/>
-  <text x="886" y="599" class="val">Green: Tank Full (Cutoff)</text>
-  <circle cx="875" cy="615" r="5" fill="#ef4444"/>
-  <text x="886" y="619" class="val">Red: Tank Empty (Request)</text>
-  <circle cx="975" cy="595" r="5" fill="#3b82f6"/>
-  <text x="986" y="599" class="val">Blue: Pump Run</text>
-  <circle cx="975" cy="615" r="5" fill="#f59e0b"/>
-  <text x="986" y="619" class="val">Buzzer: Overflow</text>
+  <!-- Status Indicator LEDs Box (All 4 Required States + Buzzer) -->
+  <rect x="855" y="568" width="202" height="70" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="865" y="582" class="pin" font-weight="700" fill="#1e3a8a">INDICATORS (Via 330Ω Ballast):</text>
+  <circle cx="868" cy="596" r="4.5" fill="#ef4444"/>
+  <text x="877" y="599" class="val" font-size="9">Red: Low Level</text>
+  <circle cx="964" cy="596" r="4.5" fill="#22c55e"/>
+  <text x="973" y="599" class="val" font-size="9">Green: High Level</text>
+  <circle cx="868" cy="613" r="4.5" fill="#3b82f6"/>
+  <text x="877" y="616" class="val" font-size="9">Blue: Pump ON</text>
+  <circle cx="964" cy="613" r="4.5" fill="#f59e0b"/>
+  <text x="973" y="616" class="val" font-size="9">Amber: Pump OFF</text>
+  <text x="865" y="630" class="val" font-size="8.8" font-weight="700" fill="#b91c1c">• 5V Buzzer: High Overflow Alert</text>
 </svg>
